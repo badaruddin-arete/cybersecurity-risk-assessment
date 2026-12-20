@@ -2,7 +2,7 @@
 ![License CC BY 4.0](https://img.shields.io/badge/docs-CC--BY--4.0-000000?style=flat-square&labelColor=333333)
 ![Python 3](https://img.shields.io/badge/Python_3-zero_deps-000000?style=flat-square&labelColor=333333)
 ![Tests](https://img.shields.io/badge/tests-26_passing-000000?style=flat-square&labelColor=333333)
-![Cisco](https://img.shields.io/badge/Cisco_Intro_to_Cybersecurity-score_100%25-000000?style=flat-square&labelColor=333333)
+![Cisco](https://img.shields.io/badge/Cisco-Intro_to_Cybersecurity-000000?style=flat-square&labelColor=333333)
 ![Version](https://img.shields.io/badge/version-v1.0.0-000000?style=flat-square&labelColor=333333)
 
 # SME Healthtech Cyber Risk & Governance Audit Kit
@@ -11,7 +11,7 @@ Alat penilaian risiko siber dengan hitungan rupiah untuk startup healthtech keci
 
 Pertanyaan bisnis: *dengan anggaran keamanan Rp30 juta per tahun, kontrol mana yang didanai lebih dulu, dan berapa kerugian yang bisa dicegah?*
 
-Proyek ini menerapkan seluruh materi **Cisco Networking Academy: Introduction to Cybersecurity (Ver. 3.0)** ke keputusan anggaran dan tata kelola. Skor ujian akhir 100% (15/15), selesai 6 Desember 2026.
+Proyek ini menerapkan seluruh materi **Cisco Networking Academy: Introduction to Cybersecurity** ke keputusan anggaran dan tata kelola. Kursus selesai 6 Desember 2026.
 
 > Semua angka (nilai kerugian, frekuensi kejadian, biaya, efektivitas kontrol) adalah **asumsi simulasi**, bukan data perusahaan nyata.
 

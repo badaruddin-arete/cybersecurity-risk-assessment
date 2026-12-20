@@ -25,7 +25,7 @@ RATING_DEFAULT = "Rendah"
 
 STATES_OF_DATA = ("Storage", "Transmission", "Processing")
 
-# Cisco Introduction to Cybersecurity v3.0 topics that the dataset must cover.
+# Cisco Introduction to Cybersecurity topics that the dataset must cover.
 SYLLABUS = {
     "Three states of data": ("Storage", "Transmission", "Processing"),
     "Software and hardware vulnerabilities": (
