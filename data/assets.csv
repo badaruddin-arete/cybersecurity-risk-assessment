@@ -1,0 +1,11 @@
+asset_id,asset_name,category,owner
+A01,Database rekam medis pasien (EMR),Data pasien,Lead Engineer
+A02,Backup harian rekam medis,Data pasien,Lead Engineer
+A03,API sinkronisasi klinik ke cloud,Integrasi,Lead Engineer
+A04,Video telekonsultasi dokter dan pasien,Layanan klinis,Product Owner
+A05,Server aplikasi EMR di cloud,Infrastruktur,Lead Engineer
+A06,Formulir pendaftaran pasien daring,Aplikasi web,Product Owner
+A07,Laptop dan ponsel tenaga medis,Endpoint,Operations
+A08,Akun admin cloud dan email,Identitas,CEO
+A09,Jaringan kantor dan Wi-Fi klinik mitra,Jaringan,Operations
+A10,Data analitik untuk mitra asuransi,Data pasien,CEO

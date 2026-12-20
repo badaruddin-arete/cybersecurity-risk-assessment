@@ -1,0 +1,31 @@
+test_ale_is_sle_times_aro (test_risk_engine.AleTest.test_ale_is_sle_times_aro) ... ok
+test_aro_control_reduces_frequency (test_risk_engine.AleTest.test_aro_control_reduces_frequency) ... ok
+test_control_ignores_unrelated_threat (test_risk_engine.AleTest.test_control_ignores_unrelated_threat) ... ok
+test_controls_stack_multiplicatively (test_risk_engine.AleTest.test_controls_stack_multiplicatively) ... ok
+test_sle_control_reduces_loss (test_risk_engine.AleTest.test_sle_control_reduces_loss) ... ok
+test_impact_band_edges (test_risk_engine.BandAndRatingTest.test_impact_band_edges) ... ok
+test_likelihood_band_edges (test_risk_engine.BandAndRatingTest.test_likelihood_band_edges) ... ok
+test_rating_labels (test_risk_engine.BandAndRatingTest.test_rating_labels) ... ok
+test_run_writes_outputs_and_totals (test_risk_engine.EndToEndTest.test_run_writes_outputs_and_totals) ... ok
+test_rupiah_format (test_risk_engine.EndToEndTest.test_rupiah_format) ... ok
+test_matrix_axes (test_risk_engine.HeatMatrixTest.test_matrix_axes) ... ok
+test_matrix_holds_every_threat (test_risk_engine.HeatMatrixTest.test_matrix_holds_every_threat) ... ok
+test_dataset_counts (test_risk_engine.LoaderTest.test_dataset_counts) ... ok
+test_reads_excel_bom (test_risk_engine.LoaderTest.test_reads_excel_bom) ... ok
+test_rejects_bad_control (test_risk_engine.LoaderTest.test_rejects_bad_control) ... ok
+test_rejects_duplicate_id_case_insensitive (test_risk_engine.LoaderTest.test_rejects_duplicate_id_case_insensitive) ... ok
+test_rejects_invalid_numbers (test_risk_engine.LoaderTest.test_rejects_invalid_numbers) ... ok
+test_rejects_unknown_asset (test_risk_engine.LoaderTest.test_rejects_unknown_asset) ... ok
+test_dataset_plan (test_risk_engine.SelectionTest.test_dataset_plan) ... ok
+test_mandatory_control_funded_first (test_risk_engine.SelectionTest.test_mandatory_control_funded_first) ... ok
+test_marginal_benefit_not_double_counted (test_risk_engine.SelectionTest.test_marginal_benefit_not_double_counted) ... ok
+test_respects_budget (test_risk_engine.SelectionTest.test_respects_budget) ... ok
+test_skips_control_with_negative_return (test_risk_engine.SelectionTest.test_skips_control_with_negative_return) ... ok
+test_zero_budget_selects_nothing (test_risk_engine.SelectionTest.test_zero_budget_selects_nothing) ... ok
+test_dataset_covers_every_cisco_topic (test_risk_engine.SyllabusTest.test_dataset_covers_every_cisco_topic) ... ok
+test_reports_missing_topic (test_risk_engine.SyllabusTest.test_reports_missing_topic) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.028s
+
+OK
