@@ -6,8 +6,8 @@ test_sle_control_reduces_loss (test_risk_engine.AleTest.test_sle_control_reduces
 test_impact_band_edges (test_risk_engine.BandAndRatingTest.test_impact_band_edges) ... ok
 test_likelihood_band_edges (test_risk_engine.BandAndRatingTest.test_likelihood_band_edges) ... ok
 test_rating_labels (test_risk_engine.BandAndRatingTest.test_rating_labels) ... ok
+test_idr_format (test_risk_engine.EndToEndTest.test_idr_format) ... ok
 test_run_writes_outputs_and_totals (test_risk_engine.EndToEndTest.test_run_writes_outputs_and_totals) ... ok
-test_rupiah_format (test_risk_engine.EndToEndTest.test_rupiah_format) ... ok
 test_matrix_axes (test_risk_engine.HeatMatrixTest.test_matrix_axes) ... ok
 test_matrix_holds_every_threat (test_risk_engine.HeatMatrixTest.test_matrix_holds_every_threat) ... ok
 test_dataset_counts (test_risk_engine.LoaderTest.test_dataset_counts) ... ok
@@ -26,6 +26,6 @@ test_dataset_covers_every_cisco_topic (test_risk_engine.SyllabusTest.test_datase
 test_reports_missing_topic (test_risk_engine.SyllabusTest.test_reports_missing_topic) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 0.028s
+Ran 26 tests in 0.034s
 
 OK

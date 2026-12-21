@@ -1,73 +1,73 @@
-# Kebijakan Keamanan Informasi
+# Information Security Policy
 
-Templat ringkas untuk UMKM dan startup healthtech (contoh: Medira Health, fiktif). Sesuaikan nama peran, angka, dan alat dengan organisasi Anda. Berlaku untuk seluruh karyawan, kontraktor, dan klinik mitra yang mengakses data pasien.
+A short template for SMEs and healthtech startups (example: Medira Health, fictional). Adapt role names, figures and tools to your organization. It applies to all employees, contractors and partner clinics that access patient data.
 
-Versi 1.0 · Pemilik dokumen: penanggung jawab keamanan · Tinjauan: tiap kuartal bersama register risiko
+Version 1.0 · Document owner: security lead · Review: quarterly, together with the risk register
 
 ---
 
-## 1. Klasifikasi data
+## 1. Data classification
 
-| Kelas | Contoh | Aturan dasar |
+| Class | Examples | Baseline rule |
 |---|---|---|
-| Rahasia | Rekam medis, hasil lab, identitas pasien | Enkripsi wajib, akses berbasis peran, tercatat di audit log |
-| Internal | SOP, laporan keuangan, kode sumber | Hanya akun perusahaan dengan MFA |
-| Publik | Situs web, materi promosi | Persetujuan sebelum terbit |
+| Confidential | Medical records, lab results, patient identity | Encryption required, role-based access, logged in the audit log |
+| Internal | SOPs, financial reports, source code | Company accounts with MFA only |
+| Public | Website, marketing material | Approval before publishing |
 
-## 2. Tiga state data rekam medis
+## 2. Three states of medical record data
 
-| State | Aturan |
+| State | Rule |
 |---|---|
-| **Storage (at rest)** | Database dan backup dienkripsi AES-256. Database tidak memiliki IP publik dan berada di belakang NAT. Backup offline immutable disimpan terpisah. Perangkat medis memakai enkripsi disk dan kunci biometrik. |
-| **Transmission (in transit)** | Seluruh koneksi memakai TLS 1.3. Telekonsultasi memakai enkripsi end-to-end. API hanya menerima IP klinik terdaftar dan port 443. Dilarang mengirim rekam medis lewat email pribadi atau aplikasi chat. |
-| **Processing (in process)** | Penulisan rekam medis memakai locking transaksi. Semua input formulir divalidasi dan query memakai parameter. Proses data pasien berjalan di instans CPU dedicated dengan patch terbaru. Data yang ditampilkan di layar dibatasi sesuai peran. |
+| **Storage (at rest)** | The database and backups are encrypted with AES-256. The database has no public IP and sits behind NAT. Immutable offline backups are stored separately. Medical devices use disk encryption and a biometric lock. |
+| **Transmission (in transit)** | All connections use TLS 1.3. Teleconsultation uses end-to-end encryption. The API accepts only registered clinic IPs and port 443. Sending medical records by personal email or chat apps is prohibited. |
+| **Processing (in process)** | Medical record writes use transaction locking. All form input is validated and queries are parameterized. Patient data processing runs on dedicated-CPU instances with current patches. Data shown on screen is limited by role. |
 
-## 3. Autentikasi dan akses
+## 3. Authentication and access
 
-1. MFA wajib untuk akun admin cloud, email, dan EMR. Kode OTP tidak boleh dibagikan ke siapa pun, termasuk yang mengaku dari tim IT atau bank.
-2. Perangkat medis memakai sidik jari atau pengenalan suara sebagai kunci layar, dengan kunci otomatis setelah 2 menit tidak aktif.
-3. Hak akses mengikuti peran (dokter, perawat, admin, keuangan). Hak akses ditinjau tiap bulan dan dicabut di hari terakhir kerja.
-4. Kata sandi minimal 12 karakter, unik per layanan, disimpan di password manager perusahaan.
+1. MFA is mandatory for cloud admin, email and EMR accounts. OTP codes must never be shared with anyone, including people who claim to be from IT or a bank.
+2. Medical devices use fingerprint or voice recognition as the screen lock, with automatic lock after 2 minutes of inactivity.
+3. Access rights follow roles (doctor, nurse, admin, finance). Rights are reviewed monthly and revoked on the last working day.
+4. Passwords have at least 12 characters, are unique per service and are kept in the company password manager.
 
-## 4. Wi-Fi publik dan endpoint
+## 4. Public Wi-Fi and endpoints
 
-1. Rekam medis hanya dibuka dari jaringan kantor atau lewat VPN perusahaan.
-2. Saat memakai Wi-Fi publik (bandara, kafe, hotel): VPN wajib aktif, file sharing dan media sharing dimatikan, dan perangkat diatur ke profil jaringan publik.
-3. Dilarang memasang software bajakan atau ekstensi browser tanpa persetujuan.
-4. Perangkat hilang wajib dilaporkan dalam 1 jam agar akses dapat dicabut dan data dihapus dari jarak jauh.
+1. Medical records are opened only from the office network or through the company VPN.
+2. On public Wi-Fi (airport, cafe, hotel): the VPN must be on, file sharing and media sharing are turned off, and the device is set to the public network profile.
+3. Installing pirated software or browser extensions without approval is prohibited.
+4. A lost device must be reported within 1 hour so access can be revoked and data wiped remotely.
 
-## 5. Pertahanan berlapis
+## 5. Defense in depth
 
-| Lapisan | Kontrol | Status anggaran Rp30 juta |
+| Layer | Control | Status at IDR 30 million budget |
 |---|---|---|
-| Jaringan | NAT untuk server internal | Aktif |
-| Jaringan | Firewall filter IP, proxy server untuk akses internet staf | Kandidat tahun berikutnya |
-| Transport | Firewall stateful, hanya port dan koneksi yang sah | Aktif |
-| Aplikasi | Web application firewall dan validasi input | Aktif |
-| Pemantauan | IDS mengirim alert dan menyimpan log. Lihat [INCIDENT_PLAYBOOK.md](INCIDENT_PLAYBOOK.md) | Aktif |
-| Pemantauan | IPS memblokir paket berbahaya secara otomatis | Kandidat tahun berikutnya |
+| Network | NAT for internal servers | Active |
+| Network | IP-filtering firewall, proxy server for staff internet access | Candidate for next year |
+| Transport | Stateful firewall, legitimate ports and connections only | Active |
+| Application | Web application firewall and input validation | Active |
+| Monitoring | IDS sends alerts and keeps logs. See [INCIDENT_PLAYBOOK.md](INCIDENT_PLAYBOOK.md) | Active |
+| Monitoring | IPS automatically drops malicious packets | Candidate for next year |
 
-## 6. Kelangsungan usaha dan pemulihan bencana
+## 6. Business continuity and disaster recovery
 
-- Target pemulihan (RTO) 24 jam untuk layanan EMR. Batas kehilangan data (RPO) 24 jam.
-- Backup harian dengan pola 3-2-1: tiga salinan, dua media berbeda, satu salinan offline.
-- Uji pemulihan tiap kuartal. Hasilnya dicatat beserta waktu pemulihan aktual.
-- Selama gangguan, klinik memakai formulir rekam medis cadangan dan memasukkannya kembali setelah sistem pulih.
+- Recovery time objective (RTO) is 24 hours for the EMR service. Recovery point objective (RPO) is 24 hours.
+- Daily backups follow the 3-2-1 pattern: three copies, two different media, one offline copy.
+- Recovery is tested every quarter. The result is recorded with the actual recovery time.
+- During an outage, clinics use backup paper medical record forms and enter them again after systems recover.
 
-## 7. Etika data
+## 7. Data ethics
 
-**Internal.** Rekam medis hanya dibuka untuk keperluan layanan pasien. Setiap akses tercatat dan diaudit secara acak tiap bulan. Membuka data kerabat, rekan kerja, atau tokoh publik tanpa keperluan klinis adalah pelanggaran.
+**Internal.** Medical records are opened only for patient care. Every access is logged and audited at random each month. Opening the records of relatives, colleagues or public figures without a clinical need is a violation.
 
-**Eksternal.** Data untuk mitra (asuransi, riset, pemerintah) hanya dibagikan dengan dasar hukum dan persetujuan pasien, dalam bentuk anonim atau agregat bila memungkinkan, serta dengan perjanjian pemrosesan data. Data pasien tidak dijual.
+**External.** Data for partners (insurers, research, government) is shared only with a legal basis and patient consent, in anonymous or aggregate form where possible, and under a data processing agreement. Patient data is never sold.
 
-Kebijakan ini disusun dengan mempertimbangkan UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi dan Permenkes No. 24 Tahun 2022 tentang Rekam Medis. Dokumen ini bukan nasihat hukum.
+This policy takes into account Indonesia's Law No. 27 of 2022 on Personal Data Protection and Minister of Health Regulation No. 24 of 2022 on Medical Records. This document is not legal advice.
 
-## 8. Manajemen risiko
+## 8. Risk management
 
-- Register risiko (`output/risk_register.csv`) ditinjau tiap kuartal. Setiap risiko memiliki pemilik.
-- Kontrol wajib kebijakan (enkripsi at rest, BCP/DR) didanai lebih dulu. Kontrol lain diprioritaskan berdasarkan ROSI.
-- Risiko yang diterima tanpa kontrol harus disetujui pimpinan dan ditinjau ulang kuartal berikutnya.
+- The risk register (`output/risk_register.csv`) is reviewed every quarter. Every risk has an owner.
+- Policy-mandatory controls (encryption at rest, BCP/DR) are funded first. Other controls are prioritized by ROSI.
+- A risk accepted without a control must be approved by management and reviewed again next quarter.
 
-## 9. Pelanggaran
+## 9. Violations
 
-Pelanggaran kebijakan ditangani sesuai tingkat dampaknya, mulai dari teguran tertulis sampai pemutusan hubungan kerja atau kontrak.
+Violations are handled according to their impact, from a written warning to termination of employment or contract.

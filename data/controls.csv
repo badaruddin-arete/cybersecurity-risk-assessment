@@ -1,19 +1,19 @@
 control_id,control,defense_layer,cisco_topic,mandatory,annual_cost_idr,reduces,effectiveness,mitigates
-C01,Filter IP: hanya alamat klinik terdaftar yang boleh mengakses API,Jaringan,Network layer firewall,tidak,3000000,aro,0.5,T03;T10
-C02,Firewall stateful: hanya port 443 dan koneksi yang sah,Transport,Transport layer firewall,tidak,1500000,aro,0.4,T03;T10
-C03,Web application firewall dan validasi input dengan parameterized query,Aplikasi,Application layer firewall;Non-validated input,tidak,6000000,aro,0.8,T02
-C04,Database tanpa IP publik di belakang NAT,Jaringan,NAT firewall,tidak,1000000,aro,0.7,T03;T06
-C05,Proxy server untuk akses internet staf,Jaringan,Proxy server,tidak,2400000,aro,0.4,T07;T10
-C06,IDS: alert dan log trafik mencurigakan ke tim on-call,Pemantauan,IDS,tidak,4000000,sle,0.4,T02;T10;T11
-C07,IPS: blokir paket berbahaya secara otomatis,Pemantauan,IPS,tidak,6000000,aro,0.5,T02;T03;T10
-C08,MFA berbasis aplikasi untuk akun admin cloud dan EMR,Identitas,MFA,tidak,1200000,aro,0.8,T07
-C09,Kunci sidik jari atau pengenalan suara dan enkripsi perangkat medis,Endpoint,Biometrics,tidak,1800000,sle,0.8,T09
-C10,Aturan Wi-Fi publik: VPN wajib dan file atau media sharing dimatikan,Endpoint,Public Wi-Fi restriction,tidak,2000000,aro,0.75,T08
-C11,Enkripsi data at rest AES-256 untuk database dan backup,Data,Data at rest,ya,1500000,sle,0.8,T06
-C12,TLS 1.3 dan enkripsi end-to-end untuk data in transit,Data,Data in transit,tidak,1000000,aro,0.85,T05;T08
-C13,Patch rutin dan instans CPU dedicated untuk proses data pasien,Infrastruktur,Hardware vulnerabilities;Buffer overflow,tidak,3600000,aro,0.8,T03;T04
-C14,Locking transaksi database dan code review untuk data in process,Aplikasi,Race condition;Data in process,tidak,2000000,aro,0.85,T01
-C15,Backup offline immutable dan uji pemulihan tiap kuartal (RTO 24 jam),Tata kelola,Business continuity;Disaster recovery,ya,5000000,sle,0.8,T11
-C16,Akses berbasis peran dan audit log akses rekam medis bulanan,Tata kelola,Internal data ethics,tidak,1500000,aro,0.7,T13
-C17,Anonimisasi dan persetujuan pasien sebelum data dibagikan ke mitra,Tata kelola,External data ethics,tidak,1500000,aro,0.8,T12
-C18,Program manajemen risiko: register ditinjau tiap kuartal dengan pemilik risiko,Tata kelola,Risk management,tidak,1200000,aro,0.2,T11;T12;T13
+C01,IP filter: only registered clinic addresses may reach the API,Network,Network layer firewall,no,3000000,aro,0.5,T03;T10
+C02,Stateful firewall: only port 443 and legitimate connections,Transport,Transport layer firewall,no,1500000,aro,0.4,T03;T10
+C03,Web application firewall and input validation with parameterized queries,Application,Application layer firewall;Non-validated input,no,6000000,aro,0.8,T02
+C04,Database without a public IP behind NAT,Network,NAT firewall,no,1000000,aro,0.7,T03;T06
+C05,Proxy server for staff internet access,Network,Proxy server,no,2400000,aro,0.4,T07;T10
+C06,IDS: alerts and logs of suspicious traffic to the on-call team,Monitoring,IDS,no,4000000,sle,0.4,T02;T10;T11
+C07,IPS: automatically drop malicious packets,Monitoring,IPS,no,6000000,aro,0.5,T02;T03;T10
+C08,App-based MFA for cloud admin and EMR accounts,Identity,MFA,no,1200000,aro,0.8,T07
+C09,Fingerprint or voice recognition lock and encryption on medical devices,Endpoint,Biometrics,no,1800000,sle,0.8,T09
+C10,Public Wi-Fi rule: mandatory VPN and file or media sharing disabled,Endpoint,Public Wi-Fi restriction,no,2000000,aro,0.75,T08
+C11,AES-256 encryption at rest for the database and backups,Data,Data at rest,yes,1500000,sle,0.8,T06
+C12,TLS 1.3 and end-to-end encryption for data in transit,Data,Data in transit,no,1000000,aro,0.85,T05;T08
+C13,Regular patching and dedicated-CPU instances for patient data processing,Infrastructure,Hardware vulnerabilities;Buffer overflow,no,3600000,aro,0.8,T03;T04
+C14,Database transaction locking and code review for data in process,Application,Race condition;Data in process,no,2000000,aro,0.85,T01
+C15,Immutable offline backup and quarterly recovery test (RTO 24 hours),Governance,Business continuity;Disaster recovery,yes,5000000,sle,0.8,T11
+C16,Role-based access and monthly audit log review of medical record access,Governance,Internal data ethics,no,1500000,aro,0.7,T13
+C17,Anonymization and patient consent before data goes to partners,Governance,External data ethics,no,1500000,aro,0.8,T12
+C18,Risk management program: register reviewed quarterly with risk owners,Governance,Risk management,no,1200000,aro,0.2,T11;T12;T13

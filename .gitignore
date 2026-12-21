@@ -7,3 +7,6 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# materi publikasi (banner, draf LinkedIn), tidak ikut repo
+_portfolio/

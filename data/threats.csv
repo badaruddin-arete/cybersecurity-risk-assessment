@@ -1,14 +1,14 @@
 threat_id,asset_id,threat,state_of_data,vuln_category,vulnerability,sle_idr,aro
-T01,A05,Dua klinik menyimpan rekam medis bersamaan sehingga catatan pasien tertimpa,Processing,Race condition,Penulisan data tanpa locking transaksi,30000000,0.3
-T02,A06,SQL injection lewat formulir pendaftaran mencuri rekam medis,Processing,Non-validated input,Input formulir langsung masuk ke query,150000000,0.15
-T03,A03,Eksploitasi buffer overflow pada layanan gateway lama,Transmission,Buffer overflow,Library jaringan belum di-patch,60000000,0.1
-T04,A05,Proses lain di CPU cloud bersama membaca memori aplikasi,Processing,Hardware (Meltdown/Spectre),Instans shared tenancy tanpa pembaruan microcode,80000000,0.05
-T05,A04,Penyadapan video telekonsultasi,Transmission,Weakness in security practices,Konfigurasi TLS lama dan tanpa enkripsi end-to-end,40000000,0.2
-T06,A01,Database EMR terekspos ke internet,Storage,Weakness in security practices,Database punya IP publik dan data tidak terenkripsi,150000000,0.2
-T07,A08,Phishing mengambil alih akun admin cloud,Storage,Weakness in security practices,Akun admin hanya memakai kata sandi,100000000,0.3
-T08,A07,Dokter membuka EMR dari Wi-Fi publik dengan file sharing aktif,Transmission,Weakness in security practices,Tidak ada aturan Wi-Fi publik dan VPN,25000000,0.4
-T09,A07,Ponsel tenaga medis hilang dan data pasien terbaca,Storage,Weakness in security practices,Perangkat tanpa biometrik dan enkripsi,20000000,0.3
-T10,A09,Malware menyebar dari jaringan klinik mitra ke server,Transmission,Weakness in security practices,Tidak ada firewall berlapis dan pemantauan trafik,50000000,0.25
-T11,A02,Ransomware mengenkripsi server dan backup daring sehingga layanan berhenti 5 hari,Storage,Governance gap (BCP/DR),Tidak ada rencana kelangsungan usaha dan uji pemulihan,200000000,0.1
-T12,A10,Data pasien dibagikan ke mitra asuransi tanpa anonimisasi dan persetujuan,Processing,Governance gap (data ethics),Tidak ada kebijakan etika data eksternal,75000000,0.15
-T13,A01,Staf internal membuka rekam medis tanpa keperluan klinis,Storage,Governance gap (data ethics),Hak akses terlalu luas dan tidak ada audit log,30000000,0.3
+T01,A05,Two clinics save a medical record at the same time and overwrite the patient entry,Processing,Race condition,Data writes without transaction locking,30000000,0.3
+T02,A06,SQL injection through the registration form steals medical records,Processing,Non-validated input,Form input goes straight into the query,150000000,0.15
+T03,A03,Buffer overflow exploit against a legacy gateway service,Transmission,Buffer overflow,Network library not patched,60000000,0.1
+T04,A05,Another process on the shared cloud CPU reads application memory,Processing,Hardware (Meltdown/Spectre),Shared-tenancy instance without microcode updates,80000000,0.05
+T05,A04,Eavesdropping on teleconsultation video,Transmission,Weakness in security practices,Outdated TLS configuration and no end-to-end encryption,40000000,0.2
+T06,A01,EMR database exposed to the internet,Storage,Weakness in security practices,Database has a public IP and unencrypted data,150000000,0.2
+T07,A08,Phishing takes over the cloud admin account,Storage,Weakness in security practices,Admin account protected by a password only,100000000,0.3
+T08,A07,Doctor opens the EMR on public Wi-Fi with file sharing enabled,Transmission,Weakness in security practices,No public Wi-Fi rule and no VPN,25000000,0.4
+T09,A07,Medical staff phone is lost and patient data is readable,Storage,Weakness in security practices,Device without biometrics or encryption,20000000,0.3
+T10,A09,Malware spreads from a partner clinic network to the server,Transmission,Weakness in security practices,No layered firewall and no traffic monitoring,50000000,0.25
+T11,A02,Ransomware encrypts the server and online backups and halts service for 5 days,Storage,Governance gap (BCP/DR),No business continuity plan and no recovery test,200000000,0.1
+T12,A10,Patient data shared with an insurance partner without anonymization or consent,Processing,Governance gap (data ethics),No external data ethics policy,75000000,0.15
+T13,A01,Internal staff open medical records without a clinical need,Storage,Governance gap (data ethics),Access rights too broad and no audit log,30000000,0.3

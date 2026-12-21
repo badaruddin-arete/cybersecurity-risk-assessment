@@ -17,12 +17,12 @@ DATA_DIR = PROJECT_ROOT / "data"
 
 
 def make_threat(threat_id="T99", sle=10_000_000, aro=0.5):
-    return engine.Threat(threat_id, "A01", "Uji", "Storage", "Uji", "Uji", sle, aro)
+    return engine.Threat(threat_id, "A01", "Test", "Storage", "Test", "Test", sle, aro)
 
 
 def make_control(control_id="C99", cost=1_000_000, reduces="aro", eff=0.5, mitigates=("T99",),
                  mandatory=False):
-    return engine.Control(control_id, "Uji", "Uji", ("Uji",), mandatory, cost, reduces, eff,
+    return engine.Control(control_id, "Test", "Test", ("Test",), mandatory, cost, reduces, eff,
                           tuple(mitigates))
 
 
@@ -54,11 +54,11 @@ class BandAndRatingTest(unittest.TestCase):
         self.assertEqual(engine.band(1, engine.IMPACT_BANDS), 1)
 
     def test_rating_labels(self):
-        self.assertEqual(engine.rating(25), "Kritis")
-        self.assertEqual(engine.rating(15), "Kritis")
-        self.assertEqual(engine.rating(10), "Tinggi")
-        self.assertEqual(engine.rating(5), "Sedang")
-        self.assertEqual(engine.rating(4), "Rendah")
+        self.assertEqual(engine.rating(25), "Critical")
+        self.assertEqual(engine.rating(15), "Critical")
+        self.assertEqual(engine.rating(10), "High")
+        self.assertEqual(engine.rating(5), "Medium")
+        self.assertEqual(engine.rating(4), "Low")
 
 
 class AleTest(unittest.TestCase):
@@ -192,11 +192,11 @@ class LoaderTest(unittest.TestCase):
         header = ["control_id", "control", "defense_layer", "cisco_topic", "mandatory",
                   "annual_cost_idr", "reduces", "effectiveness", "mitigates"]
         bad_rows = (
-            ["C01", "x", "x", "x", "tidak", "1000", "aro", "1.5", "T01"],
-            ["C01", "x", "x", "x", "tidak", "1000", "cost", "0.5", "T01"],
-            ["C01", "x", "x", "x", "tidak", "0", "aro", "0.5", "T01"],
-            ["C01", "x", "x", "x", "tidak", "1000", "aro", "0.5", "T77"],
-            ["C01", "x", "x", "x", "mungkin", "1000", "aro", "0.5", "T01"],
+            ["C01", "x", "x", "x", "no", "1000", "aro", "1.5", "T01"],
+            ["C01", "x", "x", "x", "no", "1000", "cost", "0.5", "T01"],
+            ["C01", "x", "x", "x", "no", "0", "aro", "0.5", "T01"],
+            ["C01", "x", "x", "x", "no", "1000", "aro", "0.5", "T77"],
+            ["C01", "x", "x", "x", "maybe", "1000", "aro", "0.5", "T01"],
         )
         for row in bad_rows:
             with tempfile.TemporaryDirectory() as tmp:
@@ -248,8 +248,8 @@ class EndToEndTest(unittest.TestCase):
                 self.assertEqual(handle.readline().strip().split(",")[0], "rank")
                 self.assertEqual(handle.read(), "")
 
-    def test_rupiah_format(self):
-        self.assertEqual(engine.rupiah(178_250_000), "Rp178.250.000")
+    def test_idr_format(self):
+        self.assertEqual(engine.idr(178_250_000), "IDR 178,250,000")
 
 
 if __name__ == "__main__":

@@ -1,46 +1,46 @@
-SME Healthtech Cyber Risk & Governance Audit | Medira Health (data simulasi)
-Aset 10 | Ancaman 13 | Kontrol kandidat 18 | Anggaran Rp30.000.000/tahun
-Cakupan materi Cisco: 23/23 topik terpetakan
+SME Healthtech Cyber Risk & Governance Audit | Medira Health (simulated data)
+Assets 10 | Threats 13 | Candidate controls 18 | Budget IDR 30,000,000/year
+Cisco syllabus coverage: 23/23 topics mapped
 
-Lima risiko teratas (ALE sebelum kontrol)
-  T06  Kritis    Rp30.000.000  ->    Rp1.800.000  Database EMR terekspos ke internet
-  T07  Kritis    Rp30.000.000  ->    Rp6.000.000  Phishing mengambil alih akun admin cloud
-  T02  Tinggi    Rp22.500.000  ->    Rp2.700.000  SQL injection lewat formulir pendaftaran mencuri rekam medis
-  T11  Tinggi    Rp20.000.000  ->    Rp1.920.000  Ransomware mengenkripsi server dan backup daring sehingga layanan berhenti 5 hari
-  T10  Tinggi    Rp12.500.000  ->    Rp4.500.000  Malware menyebar dari jaringan klinik mitra ke server
+Top five risks (ALE before controls)
+  T06  Critical IDR 30,000,000  ->  IDR 1,800,000  EMR database exposed to the internet
+  T07  Critical IDR 30,000,000  ->  IDR 6,000,000  Phishing takes over the cloud admin account
+  T02  High    IDR 22,500,000  ->  IDR 2,700,000  SQL injection through the registration form steals medical records
+  T11  High    IDR 20,000,000  ->  IDR 1,920,000  Ransomware encrypts the server and online backups and halts service for 5 days
+  T10  High    IDR 12,500,000  ->  IDR 4,500,000  Malware spreads from a partner clinic network to the server
 
-Kontrol terpilih (wajib kebijakan dulu, lalu ROSI marginal)
-   1. C11  Rp1.500.000  ROSI  1500%  WAJIB Enkripsi data at rest AES-256 untuk database dan backup
-   2. C15  Rp5.000.000  ROSI   220%  WAJIB Backup offline immutable dan uji pemulihan tiap kuartal (RTO 24 jam)
-   3. C08  Rp1.200.000  ROSI  1900%  MFA berbasis aplikasi untuk akun admin cloud dan EMR
-   4. C12  Rp1.000.000  ROSI  1430%  TLS 1.3 dan enkripsi end-to-end untuk data in transit
-   5. C04  Rp1.000.000  ROSI   740%  Database tanpa IP publik di belakang NAT
-   6. C17  Rp1.500.000  ROSI   500%  Anonimisasi dan persetujuan pasien sebelum data dibagikan ke mitra
-   7. C16  Rp1.500.000  ROSI   320%  Akses berbasis peran dan audit log akses rekam medis bulanan
-   8. C06  Rp4.000.000  ROSI   290%  IDS: alert dan log trafik mencurigakan ke tim on-call
-   9. C14  Rp2.000.000  ROSI   282%  Locking transaksi database dan code review untuk data in process
-  10. C09  Rp1.800.000  ROSI   167%  Kunci sidik jari atau pengenalan suara dan enkripsi perangkat medis
-  11. C02  Rp1.500.000  ROSI   148%  Firewall stateful: hanya port 443 dan koneksi yang sah
-  12. C03  Rp6.000.000  ROSI    80%  Web application firewall dan validasi input dengan parameterized query
-  13. C18  Rp1.200.000  ROSI    22%  Program manajemen risiko: register ditinjau tiap kuartal dengan pemilik risiko
-   -  C01  Rp3.000.000  tidak dipilih  Filter IP: hanya alamat klinik terdaftar yang boleh mengakses API
-   -  C05  Rp2.400.000  tidak dipilih  Proxy server untuk akses internet staf
-   -  C07  Rp6.000.000  tidak dipilih  IPS: blokir paket berbahaya secara otomatis
-   -  C10  Rp2.000.000  tidak dipilih  Aturan Wi-Fi publik: VPN wajib dan file atau media sharing dimatikan
-   -  C13  Rp3.600.000  tidak dipilih  Patch rutin dan instans CPU dedicated untuk proses data pasien
+Selected controls (policy-mandatory first, then marginal ROSI)
+   1. C11  IDR 1,500,000  ROSI  1500%  MANDATORY AES-256 encryption at rest for the database and backups
+   2. C15  IDR 5,000,000  ROSI   220%  MANDATORY Immutable offline backup and quarterly recovery test (RTO 24 hours)
+   3. C08  IDR 1,200,000  ROSI  1900%  App-based MFA for cloud admin and EMR accounts
+   4. C12  IDR 1,000,000  ROSI  1430%  TLS 1.3 and end-to-end encryption for data in transit
+   5. C04  IDR 1,000,000  ROSI   740%  Database without a public IP behind NAT
+   6. C17  IDR 1,500,000  ROSI   500%  Anonymization and patient consent before data goes to partners
+   7. C16  IDR 1,500,000  ROSI   320%  Role-based access and monthly audit log review of medical record access
+   8. C06  IDR 4,000,000  ROSI   290%  IDS: alerts and logs of suspicious traffic to the on-call team
+   9. C14  IDR 2,000,000  ROSI   282%  Database transaction locking and code review for data in process
+  10. C09  IDR 1,800,000  ROSI   167%  Fingerprint or voice recognition lock and encryption on medical devices
+  11. C02  IDR 1,500,000  ROSI   148%  Stateful firewall: only port 443 and legitimate connections
+  12. C03  IDR 6,000,000  ROSI    80%  Web application firewall and input validation with parameterized queries
+  13. C18  IDR 1,200,000  ROSI    22%  Risk management program: register reviewed quarterly with risk owners
+   -  C01  IDR 3,000,000  not selected  IP filter: only registered clinic addresses may reach the API
+   -  C05  IDR 2,400,000  not selected  Proxy server for staff internet access
+   -  C07  IDR 6,000,000  not selected  IPS: automatically drop malicious packets
+   -  C10  IDR 2,000,000  not selected  Public Wi-Fi rule: mandatory VPN and file or media sharing disabled
+   -  C13  IDR 3,600,000  not selected  Regular patching and dedicated-CPU instances for patient data processing
 
-Matriks risiko sebelum                    Matriks risiko sesudah
-            Dampak ->  1  2  3  4  5                  Dampak ->  1  2  3  4  5
-  Kemungkinan 5        .  .  .  .  .        Kemungkinan 5        .  .  .  .  .
-  Kemungkinan 4        .  1  3  .  1        Kemungkinan 4        1  .  .  .  .
-  Kemungkinan 3        .  .  1  1  1        Kemungkinan 3        .  .  .  .  .
-  Kemungkinan 2        .  .  .  2  2        Kemungkinan 2        .  .  1  .  .
-  Kemungkinan 1        .  .  .  1  .        Kemungkinan 1        .  1  5  4  1
+Risk matrix before                        Risk matrix after
+            Impact ->  1  2  3  4  5                  Impact ->  1  2  3  4  5
+  Likelihood 5        .  .  .  .  .         Likelihood 5        .  .  .  .  .
+  Likelihood 4        .  1  3  .  1         Likelihood 4        1  .  .  .  .
+  Likelihood 3        .  .  1  1  1         Likelihood 3        .  .  .  .  .
+  Likelihood 2        .  .  .  2  2         Likelihood 2        .  .  1  .  .
+  Likelihood 1        .  .  .  1  .         Likelihood 1        .  1  5  4  1
 
-Total ALE sebelum : Rp178.250.000/tahun
-Total ALE sesudah : Rp31.210.000/tahun (82.5% turun)
-Rating sebelum    : Kritis 2 | Tinggi 6 | Sedang 4 | Rendah 1
-Rating sesudah    : Kritis 0 | Tinggi 0 | Sedang 2 | Rendah 11
-Biaya kontrol     : Rp29.200.000/tahun
-Manfaat bersih    : Rp117.840.000/tahun
-Output            : output/risk_register.csv, output/control_plan.csv
+Total ALE before  : IDR 178,250,000/year
+Total ALE after   : IDR 31,210,000/year (82.5% lower)
+Rating before    : Critical 2 | High 6 | Medium 4 | Low 1
+Rating after     : Critical 0 | High 0 | Medium 2 | Low 11
+Control cost     : IDR 29,200,000/year
+Net benefit      : IDR 117,840,000/year
+Output           : output/risk_register.csv, output/control_plan.csv

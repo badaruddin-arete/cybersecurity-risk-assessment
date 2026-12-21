@@ -20,8 +20,8 @@ DEFAULT_BUDGET_IDR = 30_000_000
 LIKELIHOOD_BANDS = ((0.5, 5), (0.3, 4), (0.2, 3), (0.1, 2))
 IMPACT_BANDS = ((100_000_000, 5), (50_000_000, 4), (25_000_000, 3), (10_000_000, 2))
 
-RATING_BANDS = ((15, "Kritis"), (10, "Tinggi"), (5, "Sedang"))
-RATING_DEFAULT = "Rendah"
+RATING_BANDS = ((15, "Critical"), (10, "High"), (5, "Medium"))
+RATING_DEFAULT = "Low"
 
 STATES_OF_DATA = ("Storage", "Transmission", "Processing")
 
@@ -40,9 +40,9 @@ SYLLABUS = {
         "Internal data ethics", "External data ethics"),
 }
 
-STATUS_DONE = "Termitigasi"
-STATUS_PARTIAL = "Sebagian (pantau)"
-STATUS_ACCEPTED = "Diterima (belum dianggarkan)"
+STATUS_DONE = "Mitigated"
+STATUS_PARTIAL = "Partial (monitor)"
+STATUS_ACCEPTED = "Accepted (unfunded)"
 
 REDUCES_ARO = "aro"
 REDUCES_SLE = "sle"
@@ -92,14 +92,14 @@ def _read_rows(path: Path, required: Sequence[str]) -> List[Dict[str, str]]:
         reader = csv.DictReader(handle)
         missing = [col for col in required if col not in (reader.fieldnames or [])]
         if missing:
-            raise ValueError(f"{path.name}: kolom hilang {missing}")
+            raise ValueError(f"{path.name}: missing columns {missing}")
         return [{k: (v or "").strip() for k, v in row.items()} for row in reader]
 
 
 def _finite(value: str, label: str) -> float:
     number = float(value)
     if not math.isfinite(number):
-        raise ValueError(f"{label}: nilai tidak valid '{value}'")
+        raise ValueError(f"{label}: invalid value '{value}'")
     return number
 
 
@@ -109,7 +109,7 @@ def load_assets(path: Path) -> Dict[str, Asset]:
     for row in _read_rows(path, ("asset_id", "asset_name", "category", "owner")):
         asset_id = row["asset_id"].upper()
         if asset_id in assets:
-            raise ValueError(f"asset_id ganda: {asset_id}")
+            raise ValueError(f"duplicate asset_id: {asset_id}")
         assets[asset_id] = Asset(asset_id, row["asset_name"], row["category"], row["owner"])
     return assets
 
@@ -124,15 +124,15 @@ def load_threats(path: Path, assets: Dict[str, Asset]) -> List[Threat]:
         threat_id = row["threat_id"].upper()
         asset_id = row["asset_id"].upper()
         if threat_id in seen:
-            raise ValueError(f"threat_id ganda: {threat_id}")
+            raise ValueError(f"duplicate threat_id: {threat_id}")
         if asset_id not in assets:
-            raise ValueError(f"{threat_id}: aset tidak dikenal {asset_id}")
+            raise ValueError(f"{threat_id}: unknown asset {asset_id}")
         if row["state_of_data"] not in STATES_OF_DATA:
-            raise ValueError(f"{threat_id}: state_of_data harus salah satu dari {STATES_OF_DATA}")
+            raise ValueError(f"{threat_id}: state_of_data must be one of {STATES_OF_DATA}")
         sle = _finite(row["sle_idr"], threat_id)
         aro = _finite(row["aro"], threat_id)
         if sle <= 0 or aro < 0:
-            raise ValueError(f"{threat_id}: SLE harus > 0 dan ARO >= 0")
+            raise ValueError(f"{threat_id}: SLE must be > 0 and ARO >= 0")
         seen.add(threat_id)
         threats.append(Threat(threat_id, asset_id, row["threat"], row["state_of_data"],
                               row["vuln_category"], row["vulnerability"], sle, aro))
@@ -149,27 +149,27 @@ def load_controls(path: Path, threats: Sequence[Threat]) -> List[Control]:
     for row in _read_rows(path, required):
         control_id = row["control_id"].upper()
         if control_id in seen:
-            raise ValueError(f"control_id ganda: {control_id}")
+            raise ValueError(f"duplicate control_id: {control_id}")
         cost = _finite(row["annual_cost_idr"], control_id)
         effectiveness = _finite(row["effectiveness"], control_id)
         reduces = row["reduces"].lower()
         mitigates = tuple(t.strip().upper() for t in row["mitigates"].split(";") if t.strip())
         if cost <= 0:
-            raise ValueError(f"{control_id}: biaya harus > 0")
+            raise ValueError(f"{control_id}: cost must be > 0")
         if not 0 < effectiveness <= 1:
-            raise ValueError(f"{control_id}: efektivitas harus di antara 0 dan 1")
+            raise ValueError(f"{control_id}: effectiveness must be between 0 and 1")
         mandatory = row["mandatory"].lower()
-        if mandatory not in ("ya", "tidak"):
-            raise ValueError(f"{control_id}: kolom mandatory harus 'ya' atau 'tidak'")
+        if mandatory not in ("yes", "no"):
+            raise ValueError(f"{control_id}: mandatory must be 'yes' or 'no'")
         if reduces not in (REDUCES_ARO, REDUCES_SLE):
-            raise ValueError(f"{control_id}: kolom reduces harus 'aro' atau 'sle'")
+            raise ValueError(f"{control_id}: reduces must be 'aro' or 'sle'")
         unknown = [t for t in mitigates if t not in known]
         if not mitigates or unknown:
-            raise ValueError(f"{control_id}: ancaman tidak dikenal {unknown}")
+            raise ValueError(f"{control_id}: unknown threats {unknown}")
         seen.add(control_id)
         topics = tuple(t.strip() for t in row["cisco_topic"].split(";") if t.strip())
         controls.append(Control(control_id, row["control"], row["defense_layer"], topics,
-                                mandatory == "ya", int(cost),
+                                mandatory == "yes", int(cost),
                                 reduces, effectiveness, mitigates))
     return controls
 
@@ -312,9 +312,9 @@ def risk_register(threats: Sequence[Threat], assets: Dict[str, Asset],
     return sorted(rows, key=lambda r: (-r["ale_before_idr"], r["threat_id"]))
 
 
-def rupiah(value: float) -> str:
-    """Format a number as Rp1.234.567."""
-    return "Rp" + f"{round(value):,}".replace(",", ".")
+def idr(value: float) -> str:
+    """Format a number as IDR 1,234,567."""
+    return "IDR " + f"{round(value):,}"
 
 
 PLAN_FIELDS = ("rank", "control_id", "control", "defense_layer", "cisco_topic", "basis",
@@ -332,10 +332,10 @@ def write_csv(path: Path, rows: List[Dict[str, object]], fields: Sequence[str] =
 
 
 def format_matrix(matrix: List[List[int]], title: str) -> List[str]:
-    lines = [title, "            Dampak ->  1  2  3  4  5"]
+    lines = [title, "            Impact ->  1  2  3  4  5"]
     for level in range(5, 0, -1):
         cells = "".join(f"{(matrix[level - 1][i] or '.'):>3}" for i in range(5))
-        lines.append(f"  Kemungkinan {level}      {cells}")
+        lines.append(f"  Likelihood {level}      {cells}")
     return lines
 
 
@@ -360,7 +360,7 @@ def run(budget: float, data_dir: Path = DATA_DIR, output_dir: Path = OUTPUT_DIR)
             "control": control.control,
             "defense_layer": control.defense_layer,
             "cisco_topic": "; ".join(control.cisco_topics),
-            "basis": "Wajib kebijakan" if control.mandatory else "ROSI",
+            "basis": "Policy-mandatory" if control.mandatory else "ROSI",
             "annual_cost_idr": control.annual_cost_idr,
             "marginal_ale_reduction_idr": round(reduction),
             "rosi_pct": round((reduction - control.annual_cost_idr) / control.annual_cost_idr * 100),
@@ -382,39 +382,39 @@ def run(budget: float, data_dir: Path = DATA_DIR, output_dir: Path = OUTPUT_DIR)
     counts_before = _rating_counts(row["rating_before"] for row in register)
     counts_after = _rating_counts(row["rating_after"] for row in register)
 
-    print("SME Healthtech Cyber Risk & Governance Audit | Medira Health (data simulasi)")
-    print(f"Aset {len(assets)} | Ancaman {len(threats)} | Kontrol kandidat {len(controls)}"
-          f" | Anggaran {rupiah(budget)}/tahun")
-    print(f"Cakupan materi Cisco: {items - missing}/{items} topik terpetakan")
+    print("SME Healthtech Cyber Risk & Governance Audit | Medira Health (simulated data)")
+    print(f"Assets {len(assets)} | Threats {len(threats)} | Candidate controls {len(controls)}"
+          f" | Budget {idr(budget)}/year")
+    print(f"Cisco syllabus coverage: {items - missing}/{items} topics mapped")
     for module, absent in gaps.items():
         if absent:
-            print(f"  BELUM: {module}: {', '.join(absent)}")
+            print(f"  MISSING: {module}: {', '.join(absent)}")
     print()
-    print("Lima risiko teratas (ALE sebelum kontrol)")
+    print("Top five risks (ALE before controls)")
     for row in register[:5]:
-        print(f"  {row['threat_id']}  {row['rating_before']:<7} {rupiah(row['ale_before_idr']):>14}"
-              f"  ->  {rupiah(row['ale_after_idr']):>13}  {row['scenario']}")
+        print(f"  {row['threat_id']}  {row['rating_before']:<7} {idr(row['ale_before_idr']):>14}"
+              f"  ->  {idr(row['ale_after_idr']):>13}  {row['scenario']}")
     print()
-    print("Kontrol terpilih (wajib kebijakan dulu, lalu ROSI marginal)")
+    print("Selected controls (policy-mandatory first, then marginal ROSI)")
     for row in plan_rows:
-        tag = "WAJIB " if row["basis"] != "ROSI" else ""
-        print(f"  {row['rank']:>2}. {row['control_id']}  {rupiah(row['annual_cost_idr']):>11}"
+        tag = "MANDATORY " if row["basis"] != "ROSI" else ""
+        print(f"  {row['rank']:>2}. {row['control_id']}  {idr(row['annual_cost_idr']):>11}"
               f"  ROSI {row['rosi_pct']:>5}%  {tag}{row['control']}")
     for control in skipped:
-        print(f"   -  {control.control_id}  {rupiah(control.annual_cost_idr):>11}"
-              f"  tidak dipilih  {control.control}")
+        print(f"   -  {control.control_id}  {idr(control.annual_cost_idr):>11}"
+              f"  not selected  {control.control}")
     print()
-    for line_a, line_b in zip(format_matrix(heat_matrix(threats), "Matriks risiko sebelum"),
-                              format_matrix(heat_matrix(threats, chosen), "Matriks risiko sesudah")):
+    for line_a, line_b in zip(format_matrix(heat_matrix(threats), "Risk matrix before"),
+                              format_matrix(heat_matrix(threats, chosen), "Risk matrix after")):
         print(f"{line_a:<42}{line_b}")
     print()
-    print(f"Total ALE sebelum : {rupiah(before)}/tahun")
-    print(f"Total ALE sesudah : {rupiah(after)}/tahun ({(1 - after / before) * 100:.1f}% turun)")
-    print(f"Rating sebelum    : {counts_before}")
-    print(f"Rating sesudah    : {counts_after}")
-    print(f"Biaya kontrol     : {rupiah(cost)}/tahun")
-    print(f"Manfaat bersih    : {rupiah(before - after - cost)}/tahun")
-    print(f"Output            : {output_dir.name}/risk_register.csv, {output_dir.name}/control_plan.csv")
+    print(f"Total ALE before  : {idr(before)}/year")
+    print(f"Total ALE after   : {idr(after)}/year ({(1 - after / before) * 100:.1f}% lower)")
+    print(f"Rating before    : {counts_before}")
+    print(f"Rating after     : {counts_after}")
+    print(f"Control cost     : {idr(cost)}/year")
+    print(f"Net benefit      : {idr(before - after - cost)}/year")
+    print(f"Output           : {output_dir.name}/risk_register.csv, {output_dir.name}/control_plan.csv")
     return summary
 
 
@@ -427,10 +427,10 @@ def _rating_counts(labels) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--budget", type=float, default=DEFAULT_BUDGET_IDR,
-                        help="anggaran keamanan per tahun dalam rupiah")
+                        help="yearly security budget in rupiah")
     args = parser.parse_args()
     if not math.isfinite(args.budget) or args.budget < 0:
-        parser.error("anggaran harus angka >= 0")
+        parser.error("budget must be a number >= 0")
     run(args.budget)
 
 
