@@ -1,23 +1,25 @@
-![License MIT](https://img.shields.io/badge/code-MIT-000000?style=flat-square&labelColor=333333)
-![License CC BY 4.0](https://img.shields.io/badge/docs-CC--BY--4.0-000000?style=flat-square&labelColor=333333)
-![Python 3](https://img.shields.io/badge/Python_3-zero_deps-000000?style=flat-square&labelColor=333333)
-![Tests](https://img.shields.io/badge/tests-26_passing-000000?style=flat-square&labelColor=333333)
-![Cisco](https://img.shields.io/badge/Cisco-Intro_to_Cybersecurity-000000?style=flat-square&labelColor=333333)
-![Version](https://img.shields.io/badge/version-v1.0.0-000000?style=flat-square&labelColor=333333)
+# SME Healthtech Cyber Risk & Governance Audit
 
-# SME Healthtech Cyber Risk & Governance Audit Kit
+Medira Health, a fictional electronic medical records (EMR) platform serving 6 partner clinics, has IDR 30 million a year for security and 18 controls to choose from. This Python engine estimates the yearly loss from 13 threats and selects the controls to fund.
 
-A quantitative cyber risk assessment tool, priced in rupiah, for a small healthtech startup. Case study: **Medira Health**, a fictional electronic medical records (EMR) platform serving 6 partner clinics.
+The 13 it selects cut the expected loss by 82.5%, from IDR 178.3 million to IDR 31.2 million, and bring the number of Critical and High risks from 8 to 0.
 
-Business question: *with a security budget of IDR 30 million a year, which controls get funded first, and how much loss do they prevent?*
+[![Release](https://img.shields.io/github/v/release/badaruddin-arete/cybersecurity-risk-assessment?style=flat-square&label=release&labelColor=000000&color=333333)](https://github.com/badaruddin-arete/cybersecurity-risk-assessment/releases)
+![Tests](https://img.shields.io/badge/tests-26%2F26_passing-333333?style=flat-square&labelColor=000000)
+![Python](https://img.shields.io/badge/Python-3.10%2B-333333?style=flat-square&labelColor=000000)
+![License](https://img.shields.io/badge/license-MIT%2C_CC_BY-333333?style=flat-square&labelColor=000000)
 
-The project applies the full **Cisco Networking Academy Introduction to Cybersecurity** syllabus to budget and governance decisions. Course completed 6 December 2026.
+![13 hatched circles above a line for the loss before controls, 13 small solid circles below it for the loss that remains](docs/cover.jpg)
 
-> Every figure (loss values, event frequencies, costs, control effectiveness) is a **simulation assumption**, not real company data.
+<sub>The 13 threats, with circle area in proportion to expected yearly loss: before controls above the line, after controls below it. Hatching shows the state of the data: horizontal for storage, vertical for transmission, diagonal for processing.</sub>
 
----
+The analysis uses all 23 topics from the Cisco Networking Academy course *Introduction to Cybersecurity*, completed 6 December 2026.
 
-## Results
+Case study: [Notion](https://salt-pisces-192.notion.site/43c95901f67181db8dfcfd940306d8e0)
+
+> Loss values, event frequencies, costs and control effectiveness are design assumptions, not real company data.
+
+## Loss before and after controls
 
 | Metric | Before | After |
 |---|---:|---:|
@@ -27,18 +29,31 @@ The project applies the full **Cisco Networking Academy Introduction to Cybersec
 | Cost of the 13 selected controls per year | | IDR 29,200,000 |
 | Net benefit per year | | IDR 117,840,000 |
 
-Expected annual loss falls 82.5%. Of 13 threats, 11 drop to Low and 2 stay Medium and need monitoring (T07 phishing of the admin account and T10 malware from a partner network). T04 (Meltdown/Spectre, ALE IDR 4 million) is accepted without a control.
+Of the 13 threats, 11 end at Low. T07 (phishing of the cloud admin account) and T10 (malware from a partner clinic network) stay at Medium and need monitoring. T04 (Meltdown/Spectre, IDR 4 million a year) is accepted without a control.
 
-**Key findings**
+## Funding decisions
 
-1. **Both Critical risks are basic oversights, not sophisticated attacks.** An EMR database with a public IP and a cloud admin account without MFA. The controls that close them (NAT, encryption at rest, MFA) cost IDR 3.7 million a year and cut the ALE of those two scenarios by about IDR 52 million.
-2. **Policy-mandatory controls are funded before any ROSI ranking.** Encryption at rest and an offline backup with recovery tests (BCP/DR) go first because medical records are sensitive and clinic service cannot stop. Together they take IDR 6.5 million of the budget.
-3. **Five controls are not funded this year:** IPS (IDR 6 million), IP filtering, proxy server, patching with dedicated CPUs, and the public Wi-Fi rule. At an IDR 60 million budget the proxy and patching are also selected (ALE falls to IDR 22.9 million), while the IPS, IP filter and Wi-Fi rule still fail on ROSI because other controls already cover their risks. The public Wi-Fi rule stays in force as policy because it costs almost nothing.
-4. **Model limit:** it counts direct losses only. Fines, sanctions and lost partner clinic trust are not in the SLE, so ALE here is likely too low for health data.
+### Public database and admin login without MFA
 
----
+The EMR database has a public IP address, and the cloud admin account has no multi-factor authentication. These gaps cause both Critical risks. NAT, encryption at rest and MFA close them for IDR 3.7 million a year and cut the expected loss of those two scenarios by about IDR 52 million.
 
-## Defense-in-depth architecture
+### Mandatory controls
+
+Encryption at rest and an offline backup with quarterly recovery tests are funded before any ranking. They protect medical records and keep clinics open, and they take IDR 6.5 million of the budget.
+
+### Controls left out this year
+
+| Control not funded | Cost a year | Reason |
+|---|---:|---|
+| Proxy server | IDR 2.4M | Over budget. Selected at IDR 60 million. |
+| Patching and dedicated CPUs | IDR 3.6M | Over budget. Selected at IDR 60 million. |
+| Intrusion prevention (IPS) | IDR 6.0M | Costs more than it saves |
+| IP filter | IDR 3.0M | Costs more than it saves |
+| Public Wi-Fi control with VPN | IDR 2.0M | Costs more than it saves. The usage rule stays in the security policy. |
+
+At IDR 60 million a year, the expected loss falls to IDR 22.9 million.
+
+## Defense layers
 
 ```mermaid
 flowchart LR
@@ -55,21 +70,19 @@ flowchart LR
     G -.-> S
 ```
 
-The diagram shows the target architecture. At an IDR 30 million budget the IP filter, proxy server and IPS are not funded yet (see finding 3). The other layers are active.
+The diagram shows the target architecture, including the five controls that are not funded at IDR 30 million.
 
-The three states of data mapped to control layers:
+The same controls, grouped by the state the data is in. An asterisk marks a control that is not funded.
 
 | State | Main threats | Controls |
 |---|---|---|
 | Storage | Exposed database, ransomware, lost device | NAT, AES-256, offline backup, biometrics |
-| Transmission | Eavesdropping, public Wi-Fi, malware from a partner network | TLS 1.3, IP and port firewalls, VPN |
-| Processing | SQL injection, race condition, Meltdown/Spectre | WAF, parameterized queries, locking, patching |
+| Transmission | Eavesdropping, public Wi-Fi, malware from a partner network | TLS 1.3, port and state firewall, IP filter\*, VPN\* |
+| Processing | SQL injection, race condition, Meltdown/Spectre | WAF, parameterized queries, record locking, patching\* |
 
----
+## Course topics used
 
-## Cisco syllabus mapping (23 topics, 100% mapped)
-
-The engine checks this mapping on every run and prints any topic that is not covered. Current result: 23/23.
+The engine checks this mapping on every run and prints any topic that is not covered. All 23 are covered.
 
 | Module | Topic | Where it is used |
 |---|---|---|
@@ -95,9 +108,7 @@ The engine checks this mapping on every run and prints any topic that is not cov
 | | Internal data ethics | C16, T13 |
 | | External data ethics | C17, T12 |
 
----
-
-## Method
+## Loss and return formulas
 
 ```
 assets.csv -> threats.csv -> controls.csv
@@ -121,11 +132,11 @@ assets.csv -> threats.csv -> controls.csv
 | ROSI | Return on security investment: (ALE reduction - control cost) / control cost |
 
 - A control reduces frequency (`aro`, for example MFA) or the size of the loss (`sle`, for example backups).
-- Several controls on one threat combine multiplicatively: two 50% controls leave 25%.
-- Benefit is computed marginally against controls already chosen, so overlapping controls are not counted twice.
-- Controls with zero or negative marginal ROSI are not selected.
+- Two controls that each remove half of a loss leave 25% of it.
+- Each benefit is measured against the controls already chosen, so overlap is not counted twice.
+- A control that costs more than the loss it prevents is not selected.
 
-**Risk matrix scale** (likelihood x impact, 1 to 25)
+The risk score is likelihood x impact, from 1 to 25:
 
 | Level | Likelihood (ARO per year) | Impact (SLE) |
 |---:|---|---|
@@ -139,7 +150,7 @@ Rating: Critical >= 15, High >= 10, Medium >= 5, Low < 5.
 
 ## Risk register
 
-The full list of 13 scenarios is in [`output/risk_register.csv`](output/risk_register.csv) with these columns: scenario, state of data, vulnerability category, initial score, controls (Cisco mapping), residual score and mitigation status. The control plan is in [`output/control_plan.csv`](output/control_plan.csv).
+The five largest risks are below. All 13 are in [`output/risk_register.csv`](output/risk_register.csv), and the funded controls are in [`output/control_plan.csv`](output/control_plan.csv).
 
 | ID | Scenario | State | Initial rating | ALE before | ALE after | Status |
 |---|---|---|---|---:|---:|---|
@@ -149,12 +160,12 @@ The full list of 13 scenarios is in [`output/risk_register.csv`](output/risk_reg
 | T11 | Ransomware, service down 5 days | Storage | High | IDR 20,000,000 | IDR 1,920,000 | Mitigated |
 | T10 | Malware from a partner clinic network | Transmission | High | IDR 12,500,000 | IDR 4,500,000 | Partial (monitor) |
 
-## Governance documents
+## Policy and incident playbook
 
 - [`SECURITY_POLICY.md`](SECURITY_POLICY.md): rules for data at rest, in transit and in process, public Wi-Fi, authentication, BCP/DR and data ethics.
-- [`INCIDENT_PLAYBOOK.md`](INCIDENT_PLAYBOOK.md): incident response SOP, including the split of roles between IDS (alerts and logs) and IPS (drops packets).
+- [`INCIDENT_PLAYBOOK.md`](INCIDENT_PLAYBOOK.md): incident response procedure, including the roles of IDS (alerts and logs) and IPS (drops packets).
 
-## How to run
+## Running the engine
 
 Python 3.10 or newer, standard library only.
 
@@ -166,7 +177,7 @@ python -m unittest discover -s tests -v        # 26 unit tests
 
 Sample output: [`docs/terminal_run.txt`](docs/terminal_run.txt) and [`docs/terminal_unittest.txt`](docs/terminal_unittest.txt).
 
-## Structure
+## Files
 
 ```
 cybersecurity-risk-assessment/
@@ -174,19 +185,20 @@ cybersecurity-risk-assessment/
   src/       risk_engine.py
   tests/     test_risk_engine.py
   output/    risk_register.csv, control_plan.csv
-  docs/      terminal_run.txt, terminal_unittest.txt
+  docs/      cover.jpg, terminal_run.txt, terminal_unittest.txt
   SECURITY_POLICY.md, INCIDENT_PLAYBOOK.md, LICENSE
 ```
 
-## Limitations
+## Limits of the model
 
-- Figures are simulated and not calibrated against Indonesian healthcare incident data.
-- ALE is a long-run average. One large incident in year one can still exceed it.
-- Control effectiveness is assumed fixed. The greedy selection is not optimal for every budget.
+- The figures are not calibrated against Indonesian healthcare incident data.
+- The model counts direct losses only. Fines, sanctions and lost clinic contracts are left out, so the real exposure is probably higher.
+- ALE is a long-run average. One large incident in the first year can still exceed it.
+- Control effectiveness is fixed, and picking the best control one step at a time does not guarantee the best possible set for every budget.
 - The policy documents are templates, not legal advice.
 
-## License
+## Author and license
+
+M. Badaruddin.
 
 Code (`.py`): MIT. Documents and data (`.md`, `.csv`, `.json`): CC BY 4.0. See [`LICENSE`](LICENSE).
-
-M. Badaruddin
