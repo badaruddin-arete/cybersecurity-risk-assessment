@@ -16,6 +16,8 @@ Version 1.0 · Document owner: security lead · Review: quarterly, together with
 
 ## 2. Three states of medical record data
 
+> Rules on IP filtering, dedicated CPUs with regular patching, and VPN are targets. These controls are not funded in the IDR 30 million plan.
+
 | State | Rule |
 |---|---|
 | **Storage (at rest)** | The database and backups are encrypted with AES-256. The database has no public IP and sits behind NAT. Immutable offline backups are stored separately. Medical devices use disk encryption and a biometric lock. |
@@ -31,6 +33,8 @@ Version 1.0 · Document owner: security lead · Review: quarterly, together with
 
 ## 4. Public Wi-Fi and endpoints
 
+> Rules on IP filtering, dedicated CPUs with regular patching, and VPN are targets. These controls are not funded in the IDR 30 million plan.
+
 1. Medical records are opened only from the office network or through the company VPN.
 2. On public Wi-Fi (airport, cafe, hotel): the VPN must be on, file sharing and media sharing are turned off, and the device is set to the public network profile.
 3. Installing pirated software or browser extensions without approval is prohibited.
@@ -42,6 +46,8 @@ Version 1.0 · Document owner: security lead · Review: quarterly, together with
 |---|---|---|
 | Network | NAT for internal servers | Active |
 | Network | IP-filtering firewall, proxy server for staff internet access | Candidate for next year |
+| Endpoint and transmission | VPN on public Wi-Fi | Candidate for next year |
+| Processing | Regular patching and dedicated-CPU instances | Candidate for next year |
 | Transport | Stateful firewall, legitimate ports and connections only | Active |
 | Application | Web application firewall and input validation | Active |
 | Monitoring | IDS sends alerts and keeps logs. See [INCIDENT_PLAYBOOK.md](INCIDENT_PLAYBOOK.md) | Active |
